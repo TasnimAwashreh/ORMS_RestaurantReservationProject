@@ -1,9 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using RestaurantReservation.Db;
+using RestaurantReservation.App;
+using RestaurantReservation.Db.Context;
 using RestaurantReservation.Db.Interfaces;
 using RestaurantReservation.Db.Repositories;
+using System.Runtime.CompilerServices;
 
 namespace RestaurantReservation
 {
@@ -19,13 +21,30 @@ namespace RestaurantReservation
             return services;
         }
 
+        public static IServiceCollection AddRepos(this IServiceCollection services)
+        {
+            services
+                .AddScoped<IRestaurantRepo, RestaurantRepo>()
+                .AddScoped<IEmployeeRepo, EmployeeRepo>()
+                .AddScoped<ICustomerRepo, CustomerRepo>()
+                .AddScoped<ITableRepo, TableRepo>()
+                .AddScoped<IMenuItemRepo, MenuItemRepo>()
+                .AddScoped<IReservationRepo, ReservationRepo>()
+                .AddScoped<IOrderRepo, OrderRepo>()
+                .AddScoped<IOrderItemRepo, OrderItemRepo>()
+
+                .AddScoped<Printer>();
+
+            return services;
+        }
+
         public static IServiceCollection AddDbContext(this IServiceCollection services, IConfiguration config)
         {
             var conn = config.GetConnectionString("RestaurantReservationConn");
             services
                 .AddDbContext<RestaurantReservationDbContext>(
-                opt => opt.UseSqlServer(conn)
-                .EnableSensitiveDataLogging()
+                        opt => opt.UseSqlServer(conn)
+                        .EnableSensitiveDataLogging()
                 );
 
             return services;

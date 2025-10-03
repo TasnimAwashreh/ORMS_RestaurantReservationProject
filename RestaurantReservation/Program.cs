@@ -1,25 +1,54 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.EntityFrameworkCore.Storage.ValueConversion.Internal;
+using Microsoft.Extensions.DependencyInjection;
 using RestaurantReservation.App;
-using RestaurantReservation.Db;
+using RestaurantReservation.Db.Context;
 
 namespace RestaurantReservation
 {
     public class Program
     {
-        public static void Main(string[] args)
+
+        public static async Task Main(string[] args)
         {
             var serviceCollection = new ServiceCollection();
-            serviceCollection.AddConfiguration();
+            serviceCollection
+                .AddConfiguration()
+                .AddRepos();
 
             var serviceProvider = serviceCollection.BuildServiceProvider();
             var config = serviceProvider.GetRequiredService<Microsoft.Extensions.Configuration.IConfiguration>();
 
             serviceCollection.AddDbContext(config);
+            serviceProvider = serviceCollection.BuildServiceProvider();
             using (var context = serviceProvider.GetRequiredService<RestaurantReservationDbContext>())
             {
                 DBSeeder.SeedDB(context);
+                await run(serviceProvider);
             }
             
         }
+
+        public static async Task run(IServiceProvider serviceProvider)
+        {
+            using var scope = serviceProvider.CreateScope();
+            var printer = scope.ServiceProvider.GetRequiredService<Printer>();
+
+            await printer.ListManagers();
+            divider();
+            await printer.GetReservationsByCustomer(3);
+            divider();
+            await printer.ListOrdersAndMenuItems(3);
+            divider();
+            await printer.ListOrderedMenuItems(2);
+            divider();
+            await printer.CalculateAverageOrderAmount(3);
+
+        }
+
+        public static void divider()
+        {
+            Console.WriteLine("_______________________________");
+        }
+
     }
 }

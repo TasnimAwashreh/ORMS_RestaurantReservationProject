@@ -1,4 +1,4 @@
-﻿using RestaurantReservation.Db;
+﻿using RestaurantReservation.Db.Context;
 using RestaurantReservation.Db.Models;
 
 namespace RestaurantReservation.App

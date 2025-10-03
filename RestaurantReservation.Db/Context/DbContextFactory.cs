@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
-namespace RestaurantReservation.Db
+namespace RestaurantReservation.Db.Context
 {
     public class DbContextFactory : IDesignTimeDbContextFactory<RestaurantReservationDbContext>
     {
@@ -12,7 +12,7 @@ namespace RestaurantReservation.Db
             optionsBuilder.UseSqlServer(conn)
                           .EnableSensitiveDataLogging();
 
-            return new RestaurantReservationDbContext(optionsBuilder.Options) ;
+            return new RestaurantReservationDbContext(optionsBuilder.Options);
         }
     }
 }

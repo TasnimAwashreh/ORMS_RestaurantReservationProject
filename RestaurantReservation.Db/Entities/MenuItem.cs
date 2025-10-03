@@ -23,5 +23,6 @@ namespace RestaurantReservation.Db.Models
 
         public Restaurant Restaurant { get; set; }
         public List<OrderItem> OrderItems { get; set; }
+
     }
 }
