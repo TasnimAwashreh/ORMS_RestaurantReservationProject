@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace RestaurantReservation.Db.Models
+namespace RestaurantReservation.Db.Models.Entities
 {
     public class Employee
     {

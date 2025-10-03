@@ -42,12 +42,16 @@ namespace RestaurantReservation
             await printer.ListOrderedMenuItems(2);
             divider();
             await printer.CalculateAverageOrderAmount(3);
+            divider();
+            await printer.ListsAllReservationsWithCustomerRestaurant();
+            divider();
+            await printer.ListAllEmployeesWithRestaurants();
 
         }
 
         public static void divider()
         {
-            Console.WriteLine("_______________________________");
+            Console.WriteLine("_________________________________________________________________________");
         }
 
     }

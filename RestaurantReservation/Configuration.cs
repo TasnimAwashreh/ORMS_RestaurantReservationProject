@@ -32,6 +32,7 @@ namespace RestaurantReservation
                 .AddScoped<IReservationRepo, ReservationRepo>()
                 .AddScoped<IOrderRepo, OrderRepo>()
                 .AddScoped<IOrderItemRepo, OrderItemRepo>()
+                .AddScoped<IViewModelRepo, ViewModelRepo>()
 
                 .AddScoped<Printer>();
 

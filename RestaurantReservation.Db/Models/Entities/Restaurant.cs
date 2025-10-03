@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace RestaurantReservation.Db.Models
+namespace RestaurantReservation.Db.Models.Entities
 {
     public class Restaurant
     {
@@ -22,8 +22,8 @@ namespace RestaurantReservation.Db.Models
         public string OpeningHours { get; set; }
 
         public List<Employee> Employees { get; set; }
-        public List<Reservation> Reservations {get; set; }
-        public List<Table> Tables {get; set; }
-        public List<MenuItem> MenuItems {get; set; }
+        public List<Reservation> Reservations { get; set; }
+        public List<Table> Tables { get; set; }
+        public List<MenuItem> MenuItems { get; set; }
     }
 }

@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using RestaurantReservation.Db.Context;
 using RestaurantReservation.Db.Interfaces;
-using RestaurantReservation.Db.Models;
+using RestaurantReservation.Db.Models.Entities;
 using System.Linq;
 
 namespace RestaurantReservation.Db.Repositories

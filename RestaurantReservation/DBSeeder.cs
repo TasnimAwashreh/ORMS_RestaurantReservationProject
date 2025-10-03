@@ -1,5 +1,5 @@
 ﻿using RestaurantReservation.Db.Context;
-using RestaurantReservation.Db.Models;
+using RestaurantReservation.Db.Models.Entities;
 
 namespace RestaurantReservation.App
 {
