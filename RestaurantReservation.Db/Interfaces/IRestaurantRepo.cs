@@ -9,5 +9,6 @@ namespace RestaurantReservation.Db.Interfaces
         Task<List<Restaurant>> GetRestaurants();
         Task UpdateRestaurant(Restaurant restaurant);
         Task DeleteRestaurant(int id);
+        Task<float> CalculateTotalRestaurantRevenue(int restaurantId);
     }
 }

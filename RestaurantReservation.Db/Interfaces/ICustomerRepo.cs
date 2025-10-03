@@ -9,5 +9,6 @@ namespace RestaurantReservation.Db.Interfaces
         Task<List<Customer>> GetCustomers();
         Task UpdateCustomer(Customer customer);
         Task DeleteCustomer(int id);
+        Task<List<Customer>> FindCustomersByPartySize(int partySize);
     }
 }

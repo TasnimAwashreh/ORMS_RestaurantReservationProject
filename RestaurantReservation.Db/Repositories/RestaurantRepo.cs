@@ -5,6 +5,11 @@ using RestaurantReservation.Db.Models.Entities;
 
 namespace RestaurantReservation.Db.Repositories
 {
+    public class Revenue
+    {
+        public double Value { get; set; }
+    }
+
     public class RestaurantRepo : IRestaurantRepo
     {
         private readonly RestaurantReservationDbContext _context;
@@ -46,6 +51,16 @@ namespace RestaurantReservation.Db.Repositories
                 _context.Restaurants.Remove(restaurant);
                 await _context.SaveChangesAsync();
             }
+        }
+
+        public async Task<float> CalculateTotalRestaurantRevenue(int restaurantId)
+        {
+            var result = await _context.Set<Revenue>()
+                .FromSqlInterpolated($"SELECT dbo.CalculateTotalRestaurantRevenue({restaurantId}) AS Value")
+                .AsNoTracking()
+                .FirstAsync();   
+
+            return (float)result.Value;
         }
     }
 }

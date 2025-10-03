@@ -1,5 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore.Storage.ValueConversion.Internal;
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using RestaurantReservation.App;
 using RestaurantReservation.Db.Context;
 
@@ -46,13 +45,15 @@ namespace RestaurantReservation
             await printer.ListsAllReservationsWithCustomerRestaurant();
             divider();
             await printer.ListAllEmployeesWithRestaurants();
-
+            divider();
+            await printer.CalculateTotalRevenueGeneratedByRestaurant(1);
+            divider();
+            await printer.ListCustomersOfReservationsWithGreaterPartySize(6);
         }
 
         public static void divider()
         {
             Console.WriteLine("_________________________________________________________________________");
         }
-
     }
 }

@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using RestaurantReservation.Db.Models.Entities;
 using RestaurantReservation.Db.Models.ViewModels;
+using RestaurantReservation.Db.Repositories;
 
 namespace RestaurantReservation.Db.Context
 {
@@ -16,6 +17,7 @@ namespace RestaurantReservation.Db.Context
         public DbSet<Table> Tables { get; set; }
         public DbSet<ReservationCustomerRestaurantViewModel> ReservationCustomerRestaurant { get; set; }
         public DbSet<EmployeeRestaurantViewModel> EmployeeRestaurant { get; set; }
+        public DbSet<Revenue> Revenue { get; set; }
 
         public RestaurantReservationDbContext()
         {
@@ -28,6 +30,7 @@ namespace RestaurantReservation.Db.Context
         {
             base.OnModelCreating(modelBuilder);
 
+            modelBuilder.Entity<Revenue>().HasNoKey();
             modelBuilder.Entity<EmployeeRestaurantViewModel>()
             .HasNoKey() 
             .ToView("get_restaurants_with_their_employees");

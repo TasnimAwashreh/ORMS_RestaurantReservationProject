@@ -1,7 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
-using RestaurantReservation.Db.Interfaces;
+﻿using RestaurantReservation.Db.Interfaces;
 using RestaurantReservation.Db.Models.Entities;
-using RestaurantReservation.Db.Models.ViewModels;
 
 namespace RestaurantReservation.App
 {
@@ -98,6 +96,18 @@ namespace RestaurantReservation.App
             {
                 Console.WriteLine($"{line.Position} {line.FirstName} {line.LastName} works at {line.Name} on {line.Address}");
             }
+        }
+
+        public async Task CalculateTotalRevenueGeneratedByRestaurant(int restaurantId)
+        {
+            var res = await _restaurants.CalculateTotalRestaurantRevenue(restaurantId);
+            Console.WriteLine($"12) Total Restaurant Revenue for Restaurant with Id #{restaurantId}: {res}");
+        }
+
+        public async Task ListCustomersOfReservationsWithGreaterPartySize(int partySize)
+        {
+            var res = await _customers.FindCustomersByPartySize(partySize);
+            Console.WriteLine($"13) Total Restaurant Revenue: {res}");
         }
     }
 }                      

@@ -22,7 +22,60 @@ namespace RestaurantReservation.Db.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("RestaurantReservation.Db.Models.Customer", b =>
+            modelBuilder.Entity("ReservationCustomerRestaurantViewModel", b =>
+                {
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("address");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("first_name");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("last_name");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("OpeningHours")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("opening_hours");
+
+                    b.Property<int>("PartySize")
+                        .HasColumnType("int")
+                        .HasColumnName("party_size");
+
+                    b.Property<DateTime>("ReservationDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("reservation_date");
+
+                    b.Property<int>("ReservationId")
+                        .HasColumnType("int")
+                        .HasColumnName("reservation_id");
+
+                    b.Property<string>("RestaurantPhoneNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("phone_number");
+
+                    b.Property<int>("TableId")
+                        .HasColumnType("int")
+                        .HasColumnName("table_id");
+
+                    b.ToTable((string)null);
+
+                    b.ToView("get_reservations_with_customers_and_restaurantinfo", (string)null);
+                });
+
+            modelBuilder.Entity("RestaurantReservation.Db.Models.Entities.Customer", b =>
                 {
                     b.Property<int>("CustomerId")
                         .ValueGeneratedOnAdd()
@@ -55,7 +108,7 @@ namespace RestaurantReservation.Db.Migrations
                     b.ToTable("Customers");
                 });
 
-            modelBuilder.Entity("RestaurantReservation.Db.Models.Employee", b =>
+            modelBuilder.Entity("RestaurantReservation.Db.Models.Entities.Employee", b =>
                 {
                     b.Property<int>("EmployeeId")
                         .ValueGeneratedOnAdd()
@@ -90,7 +143,7 @@ namespace RestaurantReservation.Db.Migrations
                     b.ToTable("Employees");
                 });
 
-            modelBuilder.Entity("RestaurantReservation.Db.Models.MenuItem", b =>
+            modelBuilder.Entity("RestaurantReservation.Db.Models.Entities.MenuItem", b =>
                 {
                     b.Property<int>("ItemId")
                         .ValueGeneratedOnAdd()
@@ -124,7 +177,7 @@ namespace RestaurantReservation.Db.Migrations
                     b.ToTable("MenuItems");
                 });
 
-            modelBuilder.Entity("RestaurantReservation.Db.Models.Order", b =>
+            modelBuilder.Entity("RestaurantReservation.Db.Models.Entities.Order", b =>
                 {
                     b.Property<int>("OrderId")
                         .ValueGeneratedOnAdd()
@@ -158,7 +211,7 @@ namespace RestaurantReservation.Db.Migrations
                     b.ToTable("Orders");
                 });
 
-            modelBuilder.Entity("RestaurantReservation.Db.Models.OrderItem", b =>
+            modelBuilder.Entity("RestaurantReservation.Db.Models.Entities.OrderItem", b =>
                 {
                     b.Property<int>("OrderItemId")
                         .ValueGeneratedOnAdd()
@@ -188,7 +241,7 @@ namespace RestaurantReservation.Db.Migrations
                     b.ToTable("OrderItems");
                 });
 
-            modelBuilder.Entity("RestaurantReservation.Db.Models.Reservation", b =>
+            modelBuilder.Entity("RestaurantReservation.Db.Models.Entities.Reservation", b =>
                 {
                     b.Property<int>("ReservationId")
                         .ValueGeneratedOnAdd()
@@ -228,7 +281,7 @@ namespace RestaurantReservation.Db.Migrations
                     b.ToTable("Reservations");
                 });
 
-            modelBuilder.Entity("RestaurantReservation.Db.Models.Restaurant", b =>
+            modelBuilder.Entity("RestaurantReservation.Db.Models.Entities.Restaurant", b =>
                 {
                     b.Property<int>("RestaurantId")
                         .ValueGeneratedOnAdd()
@@ -262,7 +315,7 @@ namespace RestaurantReservation.Db.Migrations
                     b.ToTable("Restaurants");
                 });
 
-            modelBuilder.Entity("RestaurantReservation.Db.Models.Table", b =>
+            modelBuilder.Entity("RestaurantReservation.Db.Models.Entities.Table", b =>
                 {
                     b.Property<int>("TableId")
                         .ValueGeneratedOnAdd()
@@ -286,9 +339,67 @@ namespace RestaurantReservation.Db.Migrations
                     b.ToTable("Tables");
                 });
 
-            modelBuilder.Entity("RestaurantReservation.Db.Models.Employee", b =>
+            modelBuilder.Entity("RestaurantReservation.Db.Models.ViewModels.EmployeeRestaurantViewModel", b =>
                 {
-                    b.HasOne("RestaurantReservation.Db.Models.Restaurant", "Restaurant")
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("address");
+
+                    b.Property<int>("EmployeeId")
+                        .HasColumnType("int")
+                        .HasColumnName("employee_id");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("first_name");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("last_name");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("OpeningHours")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("opening_hours");
+
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("phone_number");
+
+                    b.Property<string>("Position")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("position");
+
+                    b.Property<int>("RestaurantId")
+                        .HasColumnType("int")
+                        .HasColumnName("restaurant_id");
+
+                    b.ToTable((string)null);
+
+                    b.ToView("get_restaurants_with_their_employees", (string)null);
+                });
+
+            modelBuilder.Entity("RestaurantReservation.Db.Repositories.Revenue", b =>
+                {
+                    b.Property<double>("Value")
+                        .HasColumnType("float");
+
+                    b.ToTable("ScalarFloats");
+                });
+
+            modelBuilder.Entity("RestaurantReservation.Db.Models.Entities.Employee", b =>
+                {
+                    b.HasOne("RestaurantReservation.Db.Models.Entities.Restaurant", "Restaurant")
                         .WithMany("Employees")
                         .HasForeignKey("RestaurantId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -297,9 +408,9 @@ namespace RestaurantReservation.Db.Migrations
                     b.Navigation("Restaurant");
                 });
 
-            modelBuilder.Entity("RestaurantReservation.Db.Models.MenuItem", b =>
+            modelBuilder.Entity("RestaurantReservation.Db.Models.Entities.MenuItem", b =>
                 {
-                    b.HasOne("RestaurantReservation.Db.Models.Restaurant", "Restaurant")
+                    b.HasOne("RestaurantReservation.Db.Models.Entities.Restaurant", "Restaurant")
                         .WithMany("MenuItems")
                         .HasForeignKey("RestaurantId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -308,15 +419,15 @@ namespace RestaurantReservation.Db.Migrations
                     b.Navigation("Restaurant");
                 });
 
-            modelBuilder.Entity("RestaurantReservation.Db.Models.Order", b =>
+            modelBuilder.Entity("RestaurantReservation.Db.Models.Entities.Order", b =>
                 {
-                    b.HasOne("RestaurantReservation.Db.Models.Employee", "Employee")
+                    b.HasOne("RestaurantReservation.Db.Models.Entities.Employee", "Employee")
                         .WithMany("Orders")
                         .HasForeignKey("EmployeeId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("RestaurantReservation.Db.Models.Reservation", "Reservation")
+                    b.HasOne("RestaurantReservation.Db.Models.Entities.Reservation", "Reservation")
                         .WithMany("Orders")
                         .HasForeignKey("ReservationId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -327,15 +438,15 @@ namespace RestaurantReservation.Db.Migrations
                     b.Navigation("Reservation");
                 });
 
-            modelBuilder.Entity("RestaurantReservation.Db.Models.OrderItem", b =>
+            modelBuilder.Entity("RestaurantReservation.Db.Models.Entities.OrderItem", b =>
                 {
-                    b.HasOne("RestaurantReservation.Db.Models.MenuItem", "MenuItem")
+                    b.HasOne("RestaurantReservation.Db.Models.Entities.MenuItem", "MenuItem")
                         .WithMany("OrderItems")
                         .HasForeignKey("ItemId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("RestaurantReservation.Db.Models.Order", "Order")
+                    b.HasOne("RestaurantReservation.Db.Models.Entities.Order", "Order")
                         .WithMany("OrderItems")
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -346,21 +457,21 @@ namespace RestaurantReservation.Db.Migrations
                     b.Navigation("Order");
                 });
 
-            modelBuilder.Entity("RestaurantReservation.Db.Models.Reservation", b =>
+            modelBuilder.Entity("RestaurantReservation.Db.Models.Entities.Reservation", b =>
                 {
-                    b.HasOne("RestaurantReservation.Db.Models.Customer", "Customer")
+                    b.HasOne("RestaurantReservation.Db.Models.Entities.Customer", "Customer")
                         .WithMany("Reservations")
                         .HasForeignKey("CustomerId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("RestaurantReservation.Db.Models.Restaurant", "Restaurant")
+                    b.HasOne("RestaurantReservation.Db.Models.Entities.Restaurant", "Restaurant")
                         .WithMany("Reservations")
                         .HasForeignKey("RestaurantId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("RestaurantReservation.Db.Models.Table", "Table")
+                    b.HasOne("RestaurantReservation.Db.Models.Entities.Table", "Table")
                         .WithMany("Reservations")
                         .HasForeignKey("TableId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -373,9 +484,9 @@ namespace RestaurantReservation.Db.Migrations
                     b.Navigation("Table");
                 });
 
-            modelBuilder.Entity("RestaurantReservation.Db.Models.Table", b =>
+            modelBuilder.Entity("RestaurantReservation.Db.Models.Entities.Table", b =>
                 {
-                    b.HasOne("RestaurantReservation.Db.Models.Restaurant", "Restaurant")
+                    b.HasOne("RestaurantReservation.Db.Models.Entities.Restaurant", "Restaurant")
                         .WithMany("Tables")
                         .HasForeignKey("RestaurantId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -384,32 +495,32 @@ namespace RestaurantReservation.Db.Migrations
                     b.Navigation("Restaurant");
                 });
 
-            modelBuilder.Entity("RestaurantReservation.Db.Models.Customer", b =>
+            modelBuilder.Entity("RestaurantReservation.Db.Models.Entities.Customer", b =>
                 {
                     b.Navigation("Reservations");
                 });
 
-            modelBuilder.Entity("RestaurantReservation.Db.Models.Employee", b =>
+            modelBuilder.Entity("RestaurantReservation.Db.Models.Entities.Employee", b =>
                 {
                     b.Navigation("Orders");
                 });
 
-            modelBuilder.Entity("RestaurantReservation.Db.Models.MenuItem", b =>
+            modelBuilder.Entity("RestaurantReservation.Db.Models.Entities.MenuItem", b =>
                 {
                     b.Navigation("OrderItems");
                 });
 
-            modelBuilder.Entity("RestaurantReservation.Db.Models.Order", b =>
+            modelBuilder.Entity("RestaurantReservation.Db.Models.Entities.Order", b =>
                 {
                     b.Navigation("OrderItems");
                 });
 
-            modelBuilder.Entity("RestaurantReservation.Db.Models.Reservation", b =>
+            modelBuilder.Entity("RestaurantReservation.Db.Models.Entities.Reservation", b =>
                 {
                     b.Navigation("Orders");
                 });
 
-            modelBuilder.Entity("RestaurantReservation.Db.Models.Restaurant", b =>
+            modelBuilder.Entity("RestaurantReservation.Db.Models.Entities.Restaurant", b =>
                 {
                     b.Navigation("Employees");
 
@@ -420,7 +531,7 @@ namespace RestaurantReservation.Db.Migrations
                     b.Navigation("Tables");
                 });
 
-            modelBuilder.Entity("RestaurantReservation.Db.Models.Table", b =>
+            modelBuilder.Entity("RestaurantReservation.Db.Models.Entities.Table", b =>
                 {
                     b.Navigation("Reservations");
                 });

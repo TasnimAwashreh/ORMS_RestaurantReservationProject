@@ -47,5 +47,15 @@ namespace RestaurantReservation.Db.Repositories
                 await _context.SaveChangesAsync();
             }
         }
+
+        public async Task<List<Customer>> FindCustomersByPartySize(int minPartySize)
+        {
+            var customers = await _context.Customers
+                .FromSqlInterpolated($@"EXEC dbo.GetCustomersByPartySize {minPartySize}")
+                .AsNoTracking()
+                .ToListAsync();
+
+            return customers;
+        }
     }
 }
